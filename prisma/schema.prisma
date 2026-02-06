@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EventType {
+  SINGLE
+  MULTIPLE
+}
+
+enum PhaseType {
+  ELIMINATORY
+  ROUND_ROBIN
+  BOTH
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  username  String   @unique
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  resetCode          String?   @map("reset_code")
+  resetCodeExpiresAt DateTime? @map("reset_code_expires_at")
+
+  profile          UserProfile?
+  event            Event[]
+  eventParticipant EventParticipant[]
+
+  @@map("users")
+}
+
+model UserProfile {
+  id     String @id @default(uuid())
+  userId String @unique @map("user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  bio       String?
+  phone     String?
+  avatarUrl String? @map("avatar_url")
+  bannerUrl String? @map("banner_url")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("user_profiles")
+}
+
+model Event {
+  id               String    @id @default(uuid())
+  iconUrl          String?   @map("icon_url")
+  bannerUrl        String?   @map("banner_url")
+  name             String
+  title            String
+  subtitle         String
+  description      String
+  rules            String
+  organizerContact String[]  @map("organizer_contact")
+  awards           String[]
+  startDate        DateTime? @map("start_date")
+  endDate          DateTime? @map("end_date")
+  location         String?
+  modalities       String[]
+  phaseType        PhaseType @map("phase_type")
+  isPrivate        Boolean   @map("is_private")
+  eventType        EventType @map("event_type")
+
+  creatorId String @map("creator_id")
+  creator   User   @relation(fields: [creatorId], references: [id])
+
+  participants EventParticipant[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("events")
+}
+
+model EventParticipant {
+  id      String @id @default(uuid())
+  userId  String @map("user_id")
+  eventId String @map("event_id")
+
+  user  User  @relation(fields: [userId], references: [id])
+  event Event @relation(fields: [eventId], references: [id])
+
+  joinedAt DateTime @default(now()) @map("joined_at")
+
+  @@unique([userId, eventId])
+  @@map("event_participants")
+}

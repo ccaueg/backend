@@ -1,0 +1,103 @@
+@baseUrl = http://localhost:3333
+@authToken = {{login.response.body.access_token}}
+
+# @name register_account
+# Registro/cadastro de conta de usuário
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Cauê Gomes Prieto",
+  "username": "szxkw0",
+  "email": "caue@gmail.com",
+  "password": "123456"
+}
+
+###
+
+# @name login
+# Login/autenticação de conta de usuário
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "kwszx0",
+  "password": "123456"
+}
+
+###
+
+# @name get_reset_code
+# Solicitação de código de recuperação de senha
+PATCH {{baseUrl}}/auth/create-reset-code
+Content-Type: application/json
+
+{
+  "email": "caue@gmail.com"
+}
+
+###
+
+# @name change_password
+# Redefinição de senha a partir do código de recuperação
+PATCH {{baseUrl}}/auth/change-password
+Content-Type: application/json
+
+{
+  "email": "caue@gmail.com",
+  "code": "498704",
+  "new_password": "caue1234"
+}
+
+###
+
+# @name change_email
+PUT {{baseUrl}}/account/change-email
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "new_email": "caue1234@gmail.com"
+}
+
+# @name change_password_logged_in
+# Redefinição de senha quando o usuário está autenticado/logado
+PUT {{baseUrl}}/account/change-password
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "old_password": "caue12345",
+  "new_password": "caue123456"
+}
+
+###
+
+# @name profile
+GET {{baseUrl}}/profile
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name create_event
+POST {{baseUrl}}/event
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "title": "Desafio Interclasses",
+  "name": "TESTE",
+  "subtitle": "Campeonato anual",
+  "description": "Alunos do ensino fundamental competem entre si por turmas",
+  "rules": "Todos contra todos, com finais entre os 2 melhores colocados.",
+  "organizerContact": ["11955554444", "11955554445"],
+  "awards": ["1000 reais", "500 reais", "250 reais"],
+  "startDate": "2025-11-05T10:00:00.000Z",
+  "endDate": "2025-11-12T16:00:00.000Z",
+  "location": "Quadra Poliesportiva da Escola",
+  "modalities": ["queimada", "futsal"],
+  "phaseType": "ROUND_ROBIN",
+  "eventType": "SINGLE",
+  "isPrivate": true
+}
