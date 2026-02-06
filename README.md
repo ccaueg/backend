@@ -1,29 +1,40 @@
-# API Documentation
+<p>Projeto de Conclusão de Curso - Software para organização e gestão de eventos esportivos.</p>
+<hr />
 
-## Base URL
+![Node.js](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
+![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+
+### URL Base
 ```md
 http://localhost:3333/
 ```
 
-## Authentication
-This API uses JWT authentication. To access protected endpoints, include the token in the `Authorization` header:
+<hr />
+
+### Autenticação
+A API utiliza autenticação JWT. Para acessar endpoints protegidos, inclua o token no header `Authorization`:
 
 ```md
 Authorization: Bearer <token>
 ```
 
----
+<hr />
 
-## Endpoints
+### Endpoints
 
-### 1. Authentication
+#### 1. Autenticação
 
-#### Register a new user
+#### Registra um novo usuário:
 ```md
 POST /auth/register
 ```
 
-**Request Body:**
+**Body:**
 ```json
 {
   "name": "John Doe",
@@ -33,15 +44,12 @@ POST /auth/register
 }
 ```
 
-**Response:**
-_No content (empty response body)_
-
 #### Login
 ```md
 POST /auth/login
 ```
 
-**Request Body (with email):**
+**Body (com email):**
 ```json
 {
   "email": "john@example.com",
@@ -49,7 +57,7 @@ POST /auth/login
 }
 ```
 
-**Request Body (with username):**
+**Body (com username):**
 ```json
 {
   "username": "john_doe",
@@ -57,14 +65,14 @@ POST /auth/login
 }
 ```
 
-**Response**
+**Resposta:**
 ```json
 {
   "access_token": "eyJhbGciOiJIUzI1NiIsIn..."
 }
 ```
 
-#### Get authenticated user info
+#### Obter informações próprias
 ```md
 GET /auth/me
 ```
@@ -74,10 +82,7 @@ GET /auth/me
 Authorization: Bearer <token>
 ```
 
-**Request Body:**
-_No content (empty request body)_
-
-**Response:**
+**Resposta:**
 ```json
 {
   "name": "John Doe",
@@ -87,35 +92,35 @@ _No content (empty request body)_
 }
 ```
 
----
+<hr />
 
-### 2. Password Reset
+#### 2. Redefinição de senha
 
-#### Create password reset code
+#### Criar código de redefinição de senha
 ```md
 PUT /auth/create-reset-code
 ```
 
-**Request Body:**
+**Body:**
 ```json
 {
   "email": "john@example.com"
 }
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "reset_code": "XXXXXX"
 }
 ```
 
-#### Reset password with verification code
+#### Redefinir senha com código (usuário deslogado)
 ```md
 PUT /auth/reset-password
 ```
 
-**Request Body:**
+**Body:**
 ```json
 {
   "email": "john@example.com",
@@ -124,10 +129,7 @@ PUT /auth/reset-password
 }
 ```
 
-**Response:**
-_No content (empty response body)_
-
-### Reset password when user is already logged in
+#### Redefinir senha com usuário logado
 ```md
 PUT /auth/reset-password-logged-in
 ```
@@ -137,7 +139,7 @@ PUT /auth/reset-password-logged-in
 Authorization: Bearer <token>
 ```
 
-**Request Body:**
+**Body:**
 ```json
 {
   "old_password": "old_password123",
@@ -145,14 +147,11 @@ Authorization: Bearer <token>
 }
 ```
 
-**Response:**
-_No content (empty response body)_
+<hr />
 
----
+#### 3. Usuários
 
-### 3. Users
-
-#### Update a user
+#### Atualizar um usuário
 ```md
 PUT /users/{id}
 ```
@@ -162,17 +161,14 @@ PUT /users/{id}
 Authorization: Bearer <token>
 ```
 
-**Request Body:**
+**Body:**
 ```json
 {
   "name": "Johnathan Doe"
 }
 ```
 
-**Response:**
-_No content (empty response body)_
-
-#### Delete a user
+#### Deletar um usuário
 ```md
 DELETE /users/{id}
 ```
@@ -182,17 +178,7 @@ DELETE /users/{id}
 Authorization: Bearer <token>
 ```
 
-**Response:**
-_No content (empty response body)_
+<hr />
 
----
-
-## Notes
-- All responses follow the JSON format.
-- Timestamps are in UTC format.
-- To access protected endpoints, the JWT token must be sent in the `Authorization` header.
-
----
-
-## Contact
-If you have any questions or need support, contact us at: `support@example.com`.
+### Conecte-se comigo
+[![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/caue-gomes)
